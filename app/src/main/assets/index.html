@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA HD PLAYER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>NOVA HD PLAYER</h1>
+    </div>
+    <button class="btn secondary focusable" onclick="toggleAccountModal()">+ Add Account</button>
+  </header>
+
+  <main class="container">
+    <!-- Direct Stream Launcher -->
+    <section class="card">
+      <h2>Quick Native Player</h2>
+      <div class="input-row">
+        <input type="text" id="streamTitle" class="focusable" placeholder="Title (e.g. Live HD)" />
+        <input type="url" id="streamUrl" class="focusable" placeholder="HLS (.m3u8), DASH (.mpd) or MP4 URL" />
+        <button class="btn primary focusable" onclick="launchStream()">Play Native</button>
+      </div>
+    </section>
+
+    <!-- Saved Accounts -->
+    <section class="card">
+      <h2>Saved Accounts (AES-GCM Encrypted)</h2>
+      <div id="accountsList" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="accountModal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Add Account</h3>
+      <input type="hidden" id="accId" />
+      <input type="text" id="accName" class="focusable" placeholder="Account Name" />
+      <input type="url" id="accUrl" class="focusable" placeholder="Website / Playlist URL" />
+      <input type="text" id="accUser" class="focusable" placeholder="Username" />
+      <input type="password" id="accPass" class="focusable" placeholder="Password" />
+      <div class="modal-actions">
+        <button class="btn primary focusable" onclick="saveAccount()">Save Account</button>
+        <button class="btn secondary focusable" onclick="toggleAccountModal(false)">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
